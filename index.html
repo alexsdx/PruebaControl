@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Control de Videojuegos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.3) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(55, 48, 163, 0.2) 0px, transparent 50%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+            font-weight: 600;
+            color: #f8fafc;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.95em;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .status {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .status h2 {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .status p {
+            color: #94a3b8;
+            font-size: 0.9em;
+            margin-top: 8px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 12px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .connected {
+            background: #10b981;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+        }
+
+        .disconnected {
+            background: #ef4444;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(0.95); }
+        }
+
+        .gamepad-info {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .gamepad-info h2 {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 12px;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .button-test {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            transition: all 0.15s ease;
+            border: 1px solid #334155;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .button-test:hover {
+            border-color: #475569;
+            transform: translateY(-2px);
+        }
+
+        .button-test.pressed {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            transform: scale(0.96);
+            border-color: #10b981;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .button-name {
+            font-size: 0.85em;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .button-test.pressed .button-name {
+            color: #ffffff;
+        }
+
+        .button-value {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #cbd5e1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .button-test.pressed .button-value {
+            color: #ffffff;
+        }
+
+        .sticks-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .stick-visualizer {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid #334155;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .stick-visualizer h3 {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #f8fafc;
+            margin-bottom: 16px;
+        }
+
+        .stick-canvas-wrapper {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 20px auto;
+        }
+
+        .stick-canvas {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border-radius: 50%;
+            border: 2px solid #475569;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .stick-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background: #64748b;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 4px rgba(100, 116, 139, 0.8);
+        }
+
+        .stick-deadzone {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20%;
+            height: 20%;
+            border: 2px dashed #f59e0b;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.4;
+        }
+
+        .stick-position {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(145deg, #10b981, #059669);
+            border: 3px solid #f8fafc;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.6), 0 2px 4px rgba(0, 0, 0, 0.3);
+            transition: all 0.05s;
+        }
+
+        .stick-stats {
+            margin-top: 20px;
+            font-size: 0.9em;
+            text-align: left;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            margin: 6px 0;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            align-items: center;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-weight: 500;
+            font-size: 0.9em;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: #e2e8f0;
+            font-variant-numeric: tabular-nums;
+            font-size: 0.95em;
+        }
+
+        .drift-warning {
+            color: #fbbf24;
+            font-weight: 600;
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.15) 0%, rgba(251, 191, 36, 0.1) 100%);
+            border-radius: 8px;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            display: none;
+            font-size: 0.9em;
+        }
+
+        .drift-warning.active {
+            display: block;
+            animation: warningPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes warningPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .axes-section {
+            margin-top: 20px;
+        }
+
+        .axis {
+            margin: 16px 0;
+        }
+
+        .axis-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            align-items: center;
+        }
+
+        .axis-label span:first-child {
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .axis-label span:last-child {
+            color: #e2e8f0;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .axis-bar {
+            background: #0f172a;
+            height: 36px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .axis-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+            border-radius: 6px;
+            transition: width 0.05s;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .axis-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: 700;
+            font-size: 0.9em;
+            color: #f8fafc;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+            font-variant-numeric: tabular-nums;
+        }
+
+        @media (max-width: 768px) {
+            .sticks-container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .buttons-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 24px;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .instructions h3 {
+            margin-bottom: 16px;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #f8fafc;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 24px;
+            line-height: 1.8;
+        }
+
+        .instructions li {
+            margin: 10px 0;
+            color: #cbd5e1;
+        }
+
+        .instructions li strong {
+            color: #f8fafc;
+            font-weight: 600;
+        }
+
+        .instructions p {
+            margin-top: 16px;
+            padding: 12px;
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 3px solid #3b82f6;
+            border-radius: 4px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .instructions p strong {
+            color: #e2e8f0;
+        }
+
+        .no-gamepad {
+            text-align: center;
+            padding: 60px 40px;
+            font-size: 1.1em;
+            color: #64748b;
+        }
+
+        /* Estilos del Panel de Diagnóstico */
+        .diagnostic-panel {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .diagnostic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 12px;
+        }
+
+        .diagnostic-header h2 {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        .diagnostic-button {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3);
+        }
+
+        .diagnostic-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .diagnostic-button:active {
+            transform: translateY(0);
+        }
+
+        .health-score-container {
+            text-align: center;
+            margin: 24px 0;
+        }
+
+        .health-score-circle {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 16px;
+            position: relative;
+        }
+
+        .health-score-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3em;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .health-score-label {
+            font-size: 1.1em;
+            color: #94a3b8;
+            margin-bottom: 8px;
+        }
+
+        .health-status {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .health-status.excellent { color: #10b981; }
+        .health-status.good { color: #3b82f6; }
+        .health-status.fair { color: #f59e0b; }
+        .health-status.poor { color: #ef4444; }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .progress-item {
+            background: #0f172a;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+
+        .progress-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-item-title {
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 0.95em;
+        }
+
+        .progress-item-status {
+            font-size: 1.2em;
+        }
+
+        .status-icon.success { color: #10b981; }
+        .status-icon.warning { color: #f59e0b; }
+        .status-icon.error { color: #ef4444; }
+        .status-icon.pending { color: #64748b; }
+
+        .progress-bar-bg {
+            background: #1e293b;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+            transition: width 0.3s ease;
+        }
+
+        .progress-bar-fill.success { background: linear-gradient(90deg, #10b981, #059669); }
+        .progress-bar-fill.warning { background: linear-gradient(90deg, #f59e0b, #d97706); }
+
+        .diagnostic-results {
+            margin-top: 24px;
+        }
+
+        .result-section {
+            margin: 20px 0;
+        }
+
+        .result-section h3 {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #f8fafc;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .issue-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .issue-item {
+            background: #0f172a;
+            padding: 12px 16px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border-left: 4px solid;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .issue-item.critical { border-left-color: #ef4444; }
+        .issue-item.warning { border-left-color: #f59e0b; }
+        .issue-item.info { border-left-color: #3b82f6; }
+        .issue-item.success { border-left-color: #10b981; }
+
+        .issue-icon {
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+
+        .issue-text {
+            flex-grow: 1;
+            color: #cbd5e1;
+            font-size: 0.95em;
+        }
+
+        .recommendation-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.05));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .recommendation-box h4 {
+            color: #3b82f6;
+            font-size: 1em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .recommendation-box p {
+            color: #94a3b8;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .timer-info {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85em;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .progress-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Gamepad Diagnostic Tool</h1>
+        <p class="subtitle">Herramienta Profesional de Diagnóstico de Controles</p>
+
+        <div class="status">
+            <h2>
+                <span class="status-indicator" id="statusIndicator"></span>
+                <span id="statusText">Esperando control...</span>
+            </h2>
+            <p id="statusDetail">Presiona cualquier botón en tu control para detectarlo.</p>
+        </div>
+
+        <div id="diagnosticPanel" class="diagnostic-panel" style="display: none;">
+            <div class="diagnostic-header">
+                <h2>DIAGNÓSTICO DEL CONTROL</h2>
+                <button class="diagnostic-button" onclick="generateDiagnostic()">Generar Diagnóstico</button>
+            </div>
+
+            <div class="progress-grid">
+                <div class="progress-item">
+                    <div class="progress-item-header">
+                        <span class="progress-item-title">Botones Probados</span>
+                        <span class="progress-item-status status-icon pending" id="buttonsStatusIcon">⏳</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="buttonsProgress" style="width: 0%"></div>
+                    </div>
+                    <div style="text-align: center; margin-top: 8px; color: #94a3b8; font-size: 0.85em;">
+                        <span id="buttonsCount">0/0</span>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-item-header">
+                        <span class="progress-item-title">Rango de Sticks</span>
+                        <span class="progress-item-status status-icon pending" id="sticksStatusIcon">⏳</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="sticksProgress" style="width: 0%"></div>
+                    </div>
+                    <div style="text-align: center; margin-top: 8px; color: #94a3b8; font-size: 0.85em;">
+                        <span id="sticksStatus">Pendiente</span>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-item-header">
+                        <span class="progress-item-title">Detección de Drift</span>
+                        <span class="progress-item-status status-icon pending" id="driftStatusIcon">⏳</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill success" id="driftProgress" style="width: 0%"></div>
+                    </div>
+                    <div style="text-align: center; margin-top: 8px; color: #94a3b8; font-size: 0.85em;">
+                        <span id="driftStatus">Analizando...</span>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-item-header">
+                        <span class="progress-item-title">Centrado de Sticks</span>
+                        <span class="progress-item-status status-icon pending" id="centerStatusIcon">⏳</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill success" id="centerProgress" style="width: 0%"></div>
+                    </div>
+                    <div style="text-align: center; margin-top: 8px; color: #94a3b8; font-size: 0.85em;">
+                        <span id="centerStatus">Verificando...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timer-info">
+                <span id="timerText">El diagnóstico automático se generará después de 30 segundos de prueba</span>
+            </div>
+
+            <div id="diagnosticResults" style="display: none;"></div>
+        </div>
+
+        <div id="gamepadContainer"></div>
+
+        <div class="instructions">
+            <h3>GUÍA DE DIAGNÓSTICO</h3>
+            <ul>
+                <li><strong>Prueba de Centro:</strong> Libere ambos sticks analógicos. El indicador debe posicionarse en el centro exacto del círculo.</li>
+                <li><strong>Prueba de Rango Completo:</strong> Mueva cada stick en movimientos circulares completos. El indicador debe alcanzar el perímetro exterior.</li>
+                <li><strong>Prueba de Precisión:</strong> Ejecute movimientos lentos y controlados en todas las direcciones para verificar la respuesta lineal.</li>
+                <li><strong>Detección de Drift:</strong> Mantenga los sticks sin contacto durante 3 segundos. El sistema alertará si detecta movimiento involuntario.</li>
+                <li><strong>Zona Muerta (Dead Zone):</strong> El área delimitada en amarillo representa la zona de no respuesta intencional del hardware.</li>
+            </ul>
+            <p>
+                <strong>Valores de referencia:</strong> En reposo los valores deben aproximarse a 0.000. En deflexión máxima deben alcanzar ±1.000
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let animationId;
+        const buttonNames = [
+            'A / X / Cruz', 'B / Círculo', 'X / Cuadrado', 'Y / Triángulo',
+            'LB / L1', 'RB / R1', 'LT / L2', 'RT / R2',
+            'Select / Back', 'Start', 'L3 (Stick Izq)', 'R3 (Stick Der)',
+            'D-Pad Arriba', 'D-Pad Abajo', 'D-Pad Izq', 'D-Pad Der',
+            'Home / PS / Xbox'
+        ];
+
+        const axisNames = [
+            'Stick Izquierdo (Horizontal)',
+            'Stick Izquierdo (Vertical)',
+            'Stick Derecho (Horizontal)',
+            'Stick Derecho (Vertical)'
+        ];
+
+        // Variables para tracking de drift
+        let leftStickHistory = [];
+        let rightStickHistory = [];
+        let maxHistorySize = 180; // 3 segundos a 60fps
+        const driftThreshold = 0.15;
+
+        // Variables para diagnóstico
+        let diagnosticData = {
+            buttonsPressed: new Set(),
+            totalButtons: 0,
+            leftStickMaxMagnitude: 0,
+            rightStickMaxMagnitude: 0,
+            leftStickDriftDetected: false,
+            rightStickDriftDetected: false,
+            leftStickCentered: true,
+            rightStickCentered: true,
+            testStartTime: null,
+            testDuration: 0,
+            diagnosticGenerated: false
+        };
+
+        let autoDiagnosticTimer = null;
+        const AUTO_DIAGNOSTIC_DELAY = 30000; // 30 segundos
+
+        function updateGamepadStatus() {
+            const gamepads = navigator.getGamepads();
+            const gamepad = gamepads[0] || gamepads[1] || gamepads[2] || gamepads[3];
+
+            const statusIndicator = document.getElementById('statusIndicator');
+            const statusText = document.getElementById('statusText');
+            const statusDetail = document.getElementById('statusDetail');
+            const container = document.getElementById('gamepadContainer');
+            const diagnosticPanel = document.getElementById('diagnosticPanel');
+
+            if (gamepad && gamepad.connected) {
+                statusIndicator.className = 'status-indicator connected';
+                statusText.textContent = 'Control Conectado ✓';
+                statusDetail.textContent = `ID: ${gamepad.id} | Botones: ${gamepad.buttons.length} | Ejes: ${gamepad.axes.length}`;
+
+                // Mostrar panel de diagnóstico y comenzar tracking
+                if (diagnosticPanel.style.display === 'none') {
+                    diagnosticPanel.style.display = 'block';
+                    diagnosticData.testStartTime = Date.now();
+                    diagnosticData.totalButtons = gamepad.buttons.length;
+
+                    // Iniciar timer de diagnóstico automático
+                    if (!autoDiagnosticTimer) {
+                        autoDiagnosticTimer = setTimeout(() => {
+                            if (!diagnosticData.diagnosticGenerated) {
+                                generateDiagnostic();
+                            }
+                        }, AUTO_DIAGNOSTIC_DELAY);
+                    }
+                }
+
+                displayGamepadData(gamepad);
+                trackGamepadData(gamepad);
+                updateDiagnosticPanel();
+            } else {
+                statusIndicator.className = 'status-indicator disconnected';
+                statusText.textContent = 'Control No Detectado';
+                statusDetail.textContent = 'Presiona cualquier botón en tu control para activarlo.';
+                container.innerHTML = '<div class="no-gamepad">Esperando detección de control...</div>';
+                diagnosticPanel.style.display = 'none';
+            }
+
+            animationId = requestAnimationFrame(updateGamepadStatus);
+        }
+
+        function detectDrift(history, currentX, currentY) {
+            if (history.length < maxHistorySize) return false;
+
+            // Verificar si hay movimiento significativo cuando no se está tocando el stick
+            const avgX = history.reduce((sum, val) => sum + val.x, 0) / history.length;
+            const avgY = history.reduce((sum, val) => sum + val.y, 0) / history.length;
+
+            const drift = Math.sqrt(avgX * avgX + avgY * avgY);
+            return drift > driftThreshold;
+        }
+
+        function trackGamepadData(gamepad) {
+            // Trackear botones presionados
+            gamepad.buttons.forEach((button, index) => {
+                if (button.pressed || button.value > 0.1) {
+                    diagnosticData.buttonsPressed.add(index);
+                }
+            });
+
+            // Trackear rango de sticks
+            if (gamepad.axes.length >= 2) {
+                const leftX = gamepad.axes[0] || 0;
+                const leftY = gamepad.axes[1] || 0;
+                const leftMagnitude = Math.sqrt(leftX * leftX + leftY * leftY);
+
+                diagnosticData.leftStickMaxMagnitude = Math.max(diagnosticData.leftStickMaxMagnitude, leftMagnitude);
+                diagnosticData.leftStickCentered = Math.abs(leftX) < 0.15 && Math.abs(leftY) < 0.15;
+
+                if (gamepad.axes.length >= 4) {
+                    const rightX = gamepad.axes[2] || 0;
+                    const rightY = gamepad.axes[3] || 0;
+                    const rightMagnitude = Math.sqrt(rightX * rightX + rightY * rightY);
+
+                    diagnosticData.rightStickMaxMagnitude = Math.max(diagnosticData.rightStickMaxMagnitude, rightMagnitude);
+                    diagnosticData.rightStickCentered = Math.abs(rightX) < 0.15 && Math.abs(rightY) < 0.15;
+                }
+            }
+
+            // Actualizar duración de prueba
+            if (diagnosticData.testStartTime) {
+                diagnosticData.testDuration = Date.now() - diagnosticData.testStartTime;
+            }
+        }
+
+        function updateDiagnosticPanel() {
+            // Actualizar progreso de botones
+            const buttonsProgress = diagnosticData.totalButtons > 0
+                ? (diagnosticData.buttonsPressed.size / diagnosticData.totalButtons) * 100
+                : 0;
+
+            document.getElementById('buttonsProgress').style.width = buttonsProgress + '%';
+            document.getElementById('buttonsCount').textContent =
+                `${diagnosticData.buttonsPressed.size}/${diagnosticData.totalButtons}`;
+
+            const buttonsIcon = document.getElementById('buttonsStatusIcon');
+            if (buttonsProgress >= 80) {
+                buttonsIcon.textContent = '✓';
+                buttonsIcon.className = 'progress-item-status status-icon success';
+                document.getElementById('buttonsProgress').className = 'progress-bar-fill success';
+            } else if (buttonsProgress >= 50) {
+                buttonsIcon.textContent = '⚠';
+                buttonsIcon.className = 'progress-item-status status-icon warning';
+                document.getElementById('buttonsProgress').className = 'progress-bar-fill warning';
+            }
+
+            // Actualizar progreso de sticks
+            const leftReached = diagnosticData.leftStickMaxMagnitude >= 0.90;
+            const rightReached = diagnosticData.rightStickMaxMagnitude >= 0.90;
+            const sticksProgress = ((leftReached ? 50 : 0) + (rightReached ? 50 : 0));
+
+            document.getElementById('sticksProgress').style.width = sticksProgress + '%';
+
+            let sticksStatusText = '';
+            if (leftReached && rightReached) {
+                sticksStatusText = 'Rango completo alcanzado';
+                document.getElementById('sticksStatusIcon').textContent = '✓';
+                document.getElementById('sticksStatusIcon').className = 'progress-item-status status-icon success';
+                document.getElementById('sticksProgress').className = 'progress-bar-fill success';
+            } else if (leftReached || rightReached) {
+                sticksStatusText = leftReached ? 'Izq: ✓ Der: ⏳' : 'Izq: ⏳ Der: ✓';
+                document.getElementById('sticksStatusIcon').textContent = '⚠';
+                document.getElementById('sticksStatusIcon').className = 'progress-item-status status-icon warning';
+                document.getElementById('sticksProgress').className = 'progress-bar-fill warning';
+            } else {
+                sticksStatusText = 'Mueve los sticks';
+                document.getElementById('sticksStatusIcon').textContent = '⏳';
+                document.getElementById('sticksStatusIcon').className = 'progress-item-status status-icon pending';
+            }
+            document.getElementById('sticksStatus').textContent = sticksStatusText;
+
+            // Actualizar drift
+            const leftDrift = detectDrift(leftStickHistory, 0, 0);
+            const rightDrift = detectDrift(rightStickHistory, 0, 0);
+            diagnosticData.leftStickDriftDetected = leftDrift;
+            diagnosticData.rightStickDriftDetected = rightDrift;
+
+            if (leftStickHistory.length >= maxHistorySize) {
+                if (!leftDrift && !rightDrift) {
+                    document.getElementById('driftStatus').textContent = 'Sin drift detectado';
+                    document.getElementById('driftStatusIcon').textContent = '✓';
+                    document.getElementById('driftStatusIcon').className = 'progress-item-status status-icon success';
+                    document.getElementById('driftProgress').style.width = '100%';
+                } else {
+                    document.getElementById('driftStatus').textContent = 'Drift detectado';
+                    document.getElementById('driftStatusIcon').textContent = '✗';
+                    document.getElementById('driftStatusIcon').className = 'progress-item-status status-icon error';
+                    document.getElementById('driftProgress').style.width = '100%';
+                    document.getElementById('driftProgress').className = 'progress-bar-fill warning';
+                }
+            }
+
+            // Actualizar centrado
+            if (diagnosticData.leftStickCentered && diagnosticData.rightStickCentered) {
+                document.getElementById('centerStatus').textContent = 'Correctamente centrado';
+                document.getElementById('centerStatusIcon').textContent = '✓';
+                document.getElementById('centerStatusIcon').className = 'progress-item-status status-icon success';
+                document.getElementById('centerProgress').style.width = '100%';
+            } else {
+                document.getElementById('centerStatus').textContent = 'Descentrado';
+                document.getElementById('centerStatusIcon').textContent = '⚠';
+                document.getElementById('centerStatusIcon').className = 'progress-item-status status-icon warning';
+                document.getElementById('centerProgress').style.width = '50%';
+                document.getElementById('centerProgress').className = 'progress-bar-fill warning';
+            }
+
+            // Actualizar timer
+            const timeRemaining = Math.max(0, AUTO_DIAGNOSTIC_DELAY - diagnosticData.testDuration);
+            if (timeRemaining > 0 && !diagnosticData.diagnosticGenerated) {
+                const seconds = Math.ceil(timeRemaining / 1000);
+                document.getElementById('timerText').textContent =
+                    `El diagnóstico automático se generará en ${seconds} segundos`;
+            } else if (diagnosticData.diagnosticGenerated) {
+                document.getElementById('timerText').textContent = 'Diagnóstico completado';
+            }
+        }
+
+        function generateDiagnostic() {
+            diagnosticData.diagnosticGenerated = true;
+
+            // Calcular puntuación de salud (0-100)
+            let healthScore = 0;
+            let issues = [];
+            let recommendations = [];
+
+            // Botones (30 puntos)
+            const buttonPercentage = diagnosticData.totalButtons > 0
+                ? (diagnosticData.buttonsPressed.size / diagnosticData.totalButtons)
+                : 0;
+            healthScore += buttonPercentage * 30;
+
+            if (buttonPercentage < 0.5) {
+                issues.push({
+                    type: 'warning',
+                    icon: '⚠',
+                    text: `Solo se probaron ${diagnosticData.buttonsPressed.size} de ${diagnosticData.totalButtons} botones`
+                });
+                recommendations.push('Pruebe todos los botones del control para un diagnóstico completo');
+            } else if (buttonPercentage < 1) {
+                issues.push({
+                    type: 'info',
+                    icon: 'ℹ',
+                    text: `Faltan ${diagnosticData.totalButtons - diagnosticData.buttonsPressed.size} botones por probar`
+                });
+            }
+
+            // Rango de sticks (30 puntos)
+            const leftStickScore = diagnosticData.leftStickMaxMagnitude >= 0.90 ? 15 : (diagnosticData.leftStickMaxMagnitude / 0.90) * 15;
+            const rightStickScore = diagnosticData.rightStickMaxMagnitude >= 0.90 ? 15 : (diagnosticData.rightStickMaxMagnitude / 0.90) * 15;
+            healthScore += leftStickScore + rightStickScore;
+
+            if (diagnosticData.leftStickMaxMagnitude < 0.90) {
+                issues.push({
+                    type: 'warning',
+                    icon: '⚠',
+                    text: `Stick izquierdo no alcanza rango completo (máx: ${(diagnosticData.leftStickMaxMagnitude * 100).toFixed(0)}%)`
+                });
+                recommendations.push('El stick izquierdo puede tener desgaste mecánico. Considere limpieza o reemplazo.');
+            }
+
+            if (diagnosticData.rightStickMaxMagnitude < 0.90) {
+                issues.push({
+                    type: 'warning',
+                    icon: '⚠',
+                    text: `Stick derecho no alcanza rango completo (máx: ${(diagnosticData.rightStickMaxMagnitude * 100).toFixed(0)}%)`
+                });
+                recommendations.push('El stick derecho puede tener desgaste mecánico. Considere limpieza o reemplazo.');
+            }
+
+            // Drift (25 puntos)
+            if (!diagnosticData.leftStickDriftDetected && !diagnosticData.rightStickDriftDetected) {
+                healthScore += 25;
+                issues.push({
+                    type: 'success',
+                    icon: '✓',
+                    text: 'No se detectó drift en ningún stick analógico'
+                });
+            } else {
+                if (diagnosticData.leftStickDriftDetected) {
+                    issues.push({
+                        type: 'critical',
+                        icon: '✗',
+                        text: 'Drift detectado en stick izquierdo - movimiento involuntario cuando está en reposo'
+                    });
+                    recommendations.push('CRÍTICO: El stick izquierdo presenta drift. Requiere calibración o reemplazo.');
+                }
+                if (diagnosticData.rightStickDriftDetected) {
+                    issues.push({
+                        type: 'critical',
+                        icon: '✗',
+                        text: 'Drift detectado en stick derecho - movimiento involuntario cuando está en reposo'
+                    });
+                    recommendations.push('CRÍTICO: El stick derecho presenta drift. Requiere calibración o reemplazo.');
+                }
+            }
+
+            // Centrado (15 puntos)
+            if (diagnosticData.leftStickCentered && diagnosticData.rightStickCentered) {
+                healthScore += 15;
+                issues.push({
+                    type: 'success',
+                    icon: '✓',
+                    text: 'Sticks correctamente centrados en reposo'
+                });
+            } else {
+                if (!diagnosticData.leftStickCentered) {
+                    issues.push({
+                        type: 'warning',
+                        icon: '⚠',
+                        text: 'Stick izquierdo descentrado - posición de reposo incorrecta'
+                    });
+                }
+                if (!diagnosticData.rightStickCentered) {
+                    issues.push({
+                        type: 'warning',
+                        icon: '⚠',
+                        text: 'Stick derecho descentrado - posición de reposo incorrecta'
+                    });
+                }
+                recommendations.push('Los sticks descentrados pueden indicar necesidad de calibración.');
+            }
+
+            // Determinar estado general
+            let healthStatus, healthClass;
+            if (healthScore >= 90) {
+                healthStatus = 'EXCELENTE';
+                healthClass = 'excellent';
+            } else if (healthScore >= 70) {
+                healthStatus = 'BUENO';
+                healthClass = 'good';
+            } else if (healthScore >= 50) {
+                healthStatus = 'REGULAR';
+                healthClass = 'fair';
+            } else {
+                healthStatus = 'DEFICIENTE';
+                healthClass = 'poor';
+            }
+
+            // Generar HTML del reporte
+            let reportHTML = `
+                <div class="health-score-container">
+                    <div class="health-score-label">Puntuación de Salud</div>
+                    <div class="health-score-circle">
+                        <svg width="180" height="180">
+                            <circle cx="90" cy="90" r="75" fill="none" stroke="#1e293b" stroke-width="15"/>
+                            <circle cx="90" cy="90" r="75" fill="none" stroke="${
+                                healthScore >= 90 ? '#10b981' :
+                                healthScore >= 70 ? '#3b82f6' :
+                                healthScore >= 50 ? '#f59e0b' : '#ef4444'
+                            }" stroke-width="15"
+                            stroke-dasharray="${(healthScore / 100) * 471} 471"
+                            stroke-dashoffset="0"
+                            transform="rotate(-90 90 90)"
+                            stroke-linecap="round"/>
+                        </svg>
+                        <div class="health-score-value">${Math.round(healthScore)}</div>
+                    </div>
+                    <div class="health-status ${healthClass}">${healthStatus}</div>
+                </div>
+
+                <div class="result-section">
+                    <h3>📋 Problemas y Observaciones</h3>
+                    <ul class="issue-list">
+                        ${issues.map(issue => `
+                            <li class="issue-item ${issue.type}">
+                                <span class="issue-icon">${issue.icon}</span>
+                                <span class="issue-text">${issue.text}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+
+                ${recommendations.length > 0 ? `
+                    <div class="recommendation-box">
+                        <h4>💡 Recomendaciones</h4>
+                        <p>${recommendations.join(' ')}</p>
+                    </div>
+                ` : ''}
+
+                <div class="result-section">
+                    <h3>📊 Resumen de Pruebas</h3>
+                    <ul class="issue-list">
+                        <li class="issue-item info">
+                            <span class="issue-icon">⏱</span>
+                            <span class="issue-text">Duración de prueba: ${Math.round(diagnosticData.testDuration / 1000)} segundos</span>
+                        </li>
+                        <li class="issue-item info">
+                            <span class="issue-icon">🎮</span>
+                            <span class="issue-text">Botones probados: ${diagnosticData.buttonsPressed.size}/${diagnosticData.totalButtons}</span>
+                        </li>
+                        <li class="issue-item info">
+                            <span class="issue-icon">🕹</span>
+                            <span class="issue-text">Rango stick izq: ${(diagnosticData.leftStickMaxMagnitude * 100).toFixed(0)}% | Rango stick der: ${(diagnosticData.rightStickMaxMagnitude * 100).toFixed(0)}%</span>
+                        </li>
+                    </ul>
+                </div>
+            `;
+
+            document.getElementById('diagnosticResults').innerHTML = reportHTML;
+            document.getElementById('diagnosticResults').style.display = 'block';
+            document.getElementById('timerText').textContent = 'Diagnóstico completado - Puede generar un nuevo diagnóstico en cualquier momento';
+        }
+
+        function displayGamepadData(gamepad) {
+            const container = document.getElementById('gamepadContainer');
+
+            let html = '<div class="gamepad-info"><h2>BOTONES Y TRIGGERS</h2><div class="buttons-grid">';
+
+            gamepad.buttons.forEach((button, index) => {
+                const pressed = button.pressed || button.value > 0.5;
+                const value = button.value.toFixed(2);
+                const name = buttonNames[index] || `Botón ${index}`;
+
+                html += `
+                    <div class="button-test ${pressed ? 'pressed' : ''}">
+                        <div class="button-name">${name}</div>
+                        <div class="button-value">${value}</div>
+                    </div>
+                `;
+            });
+
+            html += '</div></div>';
+
+            if (gamepad.axes.length >= 2) {
+                // Stick Izquierdo
+                const leftX = gamepad.axes[0] || 0;
+                const leftY = gamepad.axes[1] || 0;
+
+                // Stick Derecho
+                const rightX = gamepad.axes[2] || 0;
+                const rightY = gamepad.axes[3] || 0;
+
+                // Actualizar historial
+                leftStickHistory.push({x: leftX, y: leftY});
+                if (leftStickHistory.length > maxHistorySize) leftStickHistory.shift();
+
+                rightStickHistory.push({x: rightX, y: rightY});
+                if (rightStickHistory.length > maxHistorySize) rightStickHistory.shift();
+
+                // Detectar drift
+                const leftDrift = detectDrift(leftStickHistory, leftX, leftY);
+                const rightDrift = detectDrift(rightStickHistory, rightX, rightY);
+
+                // Calcular magnitudes
+                const leftMagnitude = Math.sqrt(leftX * leftX + leftY * leftY);
+                const rightMagnitude = Math.sqrt(rightX * rightX + rightY * rightY);
+
+                // Calcular ángulos
+                const leftAngle = Math.atan2(leftY, leftX) * (180 / Math.PI);
+                const rightAngle = Math.atan2(rightY, rightX) * (180 / Math.PI);
+
+                html += '<div class="gamepad-info"><h2>ANÁLISIS DE STICKS ANALÓGICOS</h2>';
+                html += '<div class="sticks-container">';
+
+                // Visualización Stick Izquierdo
+                html += generateStickVisualizer('Stick Izquierdo', leftX, leftY, leftMagnitude, leftAngle, leftDrift);
+
+                // Visualización Stick Derecho
+                html += generateStickVisualizer('Stick Derecho', rightX, rightY, rightMagnitude, rightAngle, rightDrift);
+
+                html += '</div></div>';
+
+                // Barras de ejes individuales
+                html += '<div class="gamepad-info"><h2>VALORES DETALLADOS DE EJES</h2><div class="axes-section">';
+
+                gamepad.axes.forEach((axis, index) => {
+                    const name = axisNames[index] || `Eje ${index}`;
+                    const value = axis.toFixed(3);
+                    const percentage = ((axis + 1) / 2) * 100;
+
+                    html += `
+                        <div class="axis">
+                            <div class="axis-label">
+                                <span>${name}</span>
+                                <span>${value}</span>
+                            </div>
+                            <div class="axis-bar">
+                                <div class="axis-fill" style="width: ${percentage}%"></div>
+                                <div class="axis-value">${percentage.toFixed(0)}%</div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += '</div></div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        function generateStickVisualizer(title, x, y, magnitude, angle, hasDrift) {
+            const maxReached = magnitude > 0.95 ? '✓ Alcanza el borde' : '⚠️ No alcanza el máximo';
+            const centered = Math.abs(x) < 0.1 && Math.abs(y) < 0.1 ? '✓ Centrado' : '⚠️ Descentrado';
+
+            // Convertir coordenadas (-1 a 1) a posición en el canvas (0% a 100%)
+            const posX = ((x + 1) / 2) * 100;
+            const posY = ((y + 1) / 2) * 100;
+
+            return `
+                <div class="stick-visualizer">
+                    <h3>${title}</h3>
+                    <div class="stick-canvas-wrapper">
+                        <div class="stick-canvas" id="${title.replace(' ', '-').toLowerCase()}-canvas">
+                            <div class="stick-center"></div>
+                            <div class="stick-deadzone"></div>
+                            <div class="stick-position" style="left: ${posX}%; top: ${posY}%;"></div>
+                        </div>
+                    </div>
+                    <div class="stick-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Posición X:</span>
+                            <span class="stat-value">${x.toFixed(3)}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Posición Y:</span>
+                            <span class="stat-value">${y.toFixed(3)}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Magnitud:</span>
+                            <span class="stat-value">${magnitude.toFixed(3)}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Ángulo:</span>
+                            <span class="stat-value">${angle.toFixed(1)}°</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Rango Máximo:</span>
+                            <span class="stat-value">${maxReached}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Centrado:</span>
+                            <span class="stat-value">${centered}</span>
+                        </div>
+                    </div>
+                    <div class="drift-warning ${hasDrift ? 'active' : ''}">
+                        ⚠️ Posible DRIFT detectado - El stick se mueve solo
+                    </div>
+                </div>
+            `;
+        }
+
+        window.addEventListener('gamepadconnected', (e) => {
+            console.log('Control conectado:', e.gamepad);
+        });
+
+        window.addEventListener('gamepaddisconnected', (e) => {
+            console.log('Control desconectado:', e.gamepad);
+        });
+
+        updateGamepadStatus();
+    </script>
+</body>
+</html>
