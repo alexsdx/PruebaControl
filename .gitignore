@@ -17,3 +17,6 @@ npm-debug.log*
 # Archivos temporales
 *.tmp
 *.temp
+
+# Reportes ejecutivos privados
+reportes-ejecutivos/
