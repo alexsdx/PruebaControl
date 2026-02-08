@@ -39,13 +39,65 @@ Cualquier persona puede usar la herramienta simplemente abriendo el enlace en su
 
 ## 📁 Archivos del Proyecto
 
-### `index.html` (antes `test_gamepad.html`)
+### Archivos Públicos (en GitHub)
+
+#### `index.html` (antes `test_gamepad.html`)
 Archivo HTML único y autónomo que contiene:
 - Interfaz de usuario completa con diseño responsive
 - Visualizador 2D interactivo de sticks analógicos
 - Sistema de detección y análisis en tiempo real
 - Estilos CSS integrados con efectos visuales
 - Lógica JavaScript para la API de Gamepad
+
+#### `README.md`
+Documentación completa del proyecto para usuarios finales:
+- Instrucciones de uso
+- Características principales
+- Guías de deployment
+- Información de compatibilidad
+
+#### `CLAUDE.md`
+Documentación técnica del proyecto para desarrollo:
+- Proceso de desarrollo detallado
+- Decisiones arquitectónicas
+- Historial de cambios y mejoras
+- Instrucciones para Claude Code
+
+#### `.gitignore`
+Configuración de archivos y carpetas excluidos de Git:
+- Archivos del sistema operativo
+- Configuraciones de editores
+- Logs y temporales
+- **Carpeta de reportes ejecutivos privados**
+
+### Archivos Privados (solo locales, NO en GitHub)
+
+#### `reportes-ejecutivos/` 🔒 CARPETA PRIVADA
+Carpeta excluida de Git que contiene documentación ejecutiva confidencial:
+
+**Contenido:**
+- **`Reporte_Ejecutivo_Gamepad_Diagnostic.pdf`**: Reporte profesional de 12-15 páginas con:
+  - Resumen ejecutivo del proyecto
+  - Características técnicas detalladas
+  - Proceso de desarrollo completo
+  - Arquitectura y tecnologías utilizadas
+  - Métricas de rendimiento
+  - Casos de uso y aplicaciones
+  - Roadmap de mejoras futuras
+  - Análisis de seguridad y privacidad
+
+- **`generar_reporte.py`**: Script Python (~800 líneas) para generar el PDF:
+  - Utiliza reportlab para generación profesional de PDFs
+  - Diseño corporativo con tablas y estilos personalizados
+  - Completamente reutilizable y modificable
+  - Genera reportes con calidad ejecutiva
+
+- **`README.txt`**: Instrucciones de uso:
+  - Instalación de dependencias (reportlab)
+  - Comandos para ejecutar el script
+  - Descripción del contenido del reporte
+
+**Nota importante:** Esta carpeta está en `.gitignore` y NUNCA se subirá a GitHub. Es completamente privada y local.
 
 ## ✨ Funcionalidades Implementadas
 
@@ -115,6 +167,7 @@ Para cada stick analógico:
 
 ## 🛠️ Tecnologías Utilizadas
 
+### Aplicación Web (Producción)
 - **HTML5**: Estructura de la aplicación
 - **CSS3**: Diseño visual con efectos modernos
   - Gradientes
@@ -126,6 +179,18 @@ Para cada stick analógico:
   - RequestAnimationFrame para renderizado
   - Event listeners para conexión/desconexión
   - Cálculos matemáticos (magnitud, ángulos)
+
+### Infraestructura y Deployment
+- **Vercel**: Hosting y CDN global
+- **GitHub**: Control de versiones y colaboración
+- **Git**: Sistema de control de versiones
+
+### Documentación (Local/Privada)
+- **Python 3**: Lenguaje para scripts de automatización
+- **ReportLab**: Generación profesional de PDFs
+  - Diseño de documentos con estilos personalizados
+  - Tablas, gráficos y elementos visuales
+  - Exportación a PDF de calidad ejecutiva
 
 ## 🔧 Proceso de Desarrollo
 
@@ -200,6 +265,27 @@ Para cada stick analógico:
    - Sin necesidad de instalación
    - Compatible con cualquier navegador moderno
    - Privacidad garantizada (100% procesamiento local)
+
+### Fase 8: Documentación Ejecutiva 📄
+1. **Creación de carpeta privada**:
+   - Carpeta `reportes-ejecutivos/` para documentación confidencial
+   - Agregada a `.gitignore` para exclusión de Git
+   - Garantiza privacidad total (solo local, nunca en GitHub)
+2. **Desarrollo de script generador de PDF**:
+   - Script Python con ~800 líneas de código
+   - Utiliza reportlab para generación profesional
+   - Diseño corporativo con estilos personalizados
+   - Tablas, gráficos y formato ejecutivo
+3. **Generación de reporte ejecutivo**:
+   - PDF profesional de 12-15 páginas
+   - Secciones: Resumen ejecutivo, características, desarrollo, arquitectura, casos de uso, métricas, seguridad, deployment, roadmap, conclusiones
+   - Diseño profesional tipo corporativo
+   - Información técnica y estratégica completa
+4. **Documentación de uso**:
+   - README.txt con instrucciones detalladas
+   - Guía de instalación de dependencias
+   - Comandos para regenerar reportes
+   - Descripción del contenido
 
 ## 📖 Cómo Usar la Herramienta
 
@@ -386,7 +472,7 @@ posY = ((y + 1) / 2) × 100%
 ## 🚀 Mejoras Futuras Potenciales
 
 ### Funcionalidades
-- [ ] Exportar reporte de diagnóstico en PDF/JSON
+- [ ] Exportar reporte de diagnóstico en PDF/JSON (el script de reportes puede adaptarse para esto)
 - [ ] Gráficos de historial de posición
 - [ ] Prueba de vibración/rumble
 - [ ] Calibración asistida
@@ -402,6 +488,12 @@ posY = ((y + 1) / 2) × 100%
 - [ ] Contador de visitas
 - [ ] Estadísticas de uso anónimas
 - [ ] Base de datos de controles conocidos
+
+### Documentación
+- [x] Reporte ejecutivo profesional en PDF (completado - Fase 8)
+- [ ] Documentación técnica API (si se exponen endpoints en el futuro)
+- [ ] Video tutorial de uso
+- [ ] Guías de troubleshooting
 
 ## 👨‍💻 Desarrollado Por
 
@@ -425,8 +517,52 @@ Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) par
 
 ---
 
+## 🔒 Gestión de Archivos Privados
+
+### Carpeta `reportes-ejecutivos/`
+
+Esta carpeta contiene documentación ejecutiva y profesional que **NO se sube a GitHub**.
+
+**Protección de Privacidad:**
+- ✅ Agregada a `.gitignore` permanentemente
+- ✅ Todos los archivos dentro son privados y locales
+- ✅ Git ignora completamente esta carpeta
+- ✅ Segura para almacenar información confidencial
+
+**Qué puedes guardar aquí:**
+- Reportes ejecutivos en PDF
+- Scripts de generación de documentos
+- Notas privadas del proyecto
+- Análisis confidenciales
+- Documentos internos de empresa
+- Cualquier archivo que NO quieras en GitHub
+
+**Cómo funciona:**
+```bash
+# La carpeta existe solo en tu máquina local
+reportes-ejecutivos/
+├── Reporte_Ejecutivo_Gamepad_Diagnostic.pdf
+├── generar_reporte.py
+└── README.txt
+
+# Al hacer git status, esta carpeta NO aparece
+# Al hacer git add ., esta carpeta NO se agrega
+# Al hacer git commit y git push, esta carpeta NO se sube
+```
+
+**Regenerar el reporte:**
+```bash
+cd reportes-ejecutivos
+python generar_reporte.py
+```
+
+**Nota:** Si clonas el repositorio en otra máquina, esta carpeta NO existirá (es solo local). Deberás recrearla manualmente si la necesitas.
+
+---
+
 ## 💡 Uso
 
 **En línea**: Visita https://prueba-control.vercel.app/
 **Local**: Descarga `index.html` y ábrelo en tu navegador
 **Documentación completa**: Ver [README.md](README.md)
+**Reporte ejecutivo**: Ver `reportes-ejecutivos/` (solo local, no en GitHub)
