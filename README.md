@@ -12,7 +12,7 @@ Una aplicación web moderna y autónoma para diagnosticar y analizar el funciona
 
 ## 🚀 Demo en Vivo
 
-**[🎮 Prueba la Herramienta Aquí](https://gamepad-diagnostic.vercel.app)** ← Click para usar ahora
+**[🎮 Prueba la Herramienta Aquí](https://prueba-control.vercel.app/)** ← Click para usar ahora
 
 > Simplemente abre el enlace, conecta tu control y presiona cualquier botón. ¡Así de fácil!
 
@@ -45,20 +45,20 @@ Una aplicación web moderna y autónoma para diagnosticar y analizar el funciona
 ### Opción 1: Usar en Línea (Recomendado)
 **¡La forma más fácil!** No necesitas descargar nada:
 
-1. **Abre el enlace**: [https://gamepad-diagnostic.vercel.app](https://gamepad-diagnostic.vercel.app)
+1. **Abre el enlace**: [https://prueba-control.vercel.app/](https://prueba-control.vercel.app/)
 2. **Conecta tu control** (USB o Bluetooth)
 3. **Presiona cualquier botón** → ¡Listo!
 
 ### Opción 2: Descargar y Usar Localmente
-1. Descarga el archivo `index.html` desde [GitHub](https://github.com/tu-usuario/gamepad-diagnostic-tool)
+1. Descarga el archivo `index.html` desde [GitHub](https://github.com/alexsdx/PruebaControl)
 2. Abre el archivo en tu navegador (Chrome, Edge, Firefox)
 3. Conecta tu control y presiona cualquier botón
 
 ### Opción 3: Clonar el Repositorio
 ```bash
 # Clona el repositorio
-git clone https://github.com/tu-usuario/gamepad-diagnostic-tool.git
-cd gamepad-diagnostic-tool
+git clone https://github.com/alexsdx/PruebaControl.git
+cd PruebaControl
 
 # Abre index.html en tu navegador
 # O sirve localmente con cualquier servidor HTTP
@@ -166,14 +166,14 @@ python -m http.server 8000
 Esta herramienta está desplegada y disponible públicamente en:
 
 ### Vercel (Producción)
-- **URL**: [https://gamepad-diagnostic.vercel.app](https://gamepad-diagnostic.vercel.app)
+- **URL**: [https://prueba-control.vercel.app/](https://prueba-control.vercel.app/)
 - **Deployment**: Automático desde rama `main`
 - **CDN**: Global con alta disponibilidad
 - **HTTPS**: Habilitado por defecto
 - **Actualizaciones**: Inmediatas con cada push a GitHub
 
 ### GitHub Repository
-- **Código fuente**: [https://github.com/tu-usuario/gamepad-diagnostic-tool](https://github.com/tu-usuario/gamepad-diagnostic-tool)
+- **Código fuente**: [https://github.com/alexsdx/PruebaControl](https://github.com/alexsdx/PruebaControl)
 - **Issues**: Reportes de bugs y sugerencias
 - **Releases**: Versiones etiquetadas
 
@@ -197,7 +197,7 @@ Esta herramienta está desplegada y disponible públicamente en:
 1. Ve a Settings > Pages en tu repositorio
 2. Source: Selecciona rama `main`
 3. Click en "Save"
-4. Tu sitio estará en: `https://tu-usuario.github.io/gamepad-diagnostic-tool/`
+4. Tu sitio estará en: `https://alexsdx.github.io/PruebaControl/`
 
 ## 🤝 Contribuciones
 
@@ -237,8 +237,8 @@ Este proyecto está bajo la Licencia MIT. Ver el archivo [LICENSE](LICENSE) para
 ## 📞 Soporte
 
 ¿Encontraste un bug o tienes una sugerencia?
-- 🐛 [Reportar un problema](https://github.com/tu-usuario/gamepad-diagnostic-tool/issues)
-- 💡 [Solicitar una característica](https://github.com/tu-usuario/gamepad-diagnostic-tool/issues)
+- 🐛 [Reportar un problema](https://github.com/alexsdx/PruebaControl/issues)
+- 💡 [Solicitar una característica](https://github.com/alexsdx/PruebaControl/issues)
 
 ## 🔗 Enlaces Útiles
 

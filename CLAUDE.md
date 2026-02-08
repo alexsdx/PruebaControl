@@ -17,7 +17,7 @@ Proporcionar una interfaz visual completa para:
 ## 🌐 Deployment y Acceso
 
 ### Herramienta en Producción
-- **URL Pública**: [https://gamepad-diagnostic.vercel.app](https://gamepad-diagnostic.vercel.app)
+- **URL Pública**: [https://prueba-control.vercel.app/](https://prueba-control.vercel.app/)
 - **Plataforma**: Vercel
 - **Estado**: En producción y disponible 24/7
 - **Deployment**: Automático desde GitHub (rama `main`)
@@ -25,7 +25,7 @@ Proporcionar una interfaz visual completa para:
 - **SSL/HTTPS**: Habilitado automáticamente
 
 ### Repositorio
-- **GitHub**: [https://github.com/tu-usuario/gamepad-diagnostic-tool](https://github.com/tu-usuario/gamepad-diagnostic-tool)
+- **GitHub**: [https://github.com/alexsdx/PruebaControl](https://github.com/alexsdx/PruebaControl)
 - **Rama principal**: `main`
 - **CI/CD**: Deploy automático con cada push
 
@@ -35,7 +35,7 @@ Cualquier persona puede usar la herramienta simplemente abriendo el enlace en su
 - ❌ Registro
 - ❌ Descarga de archivos
 - ❌ Configuración
-- ✅ Solo abrir el link y conectar el control
+- ✅ Solo abrir https://prueba-control.vercel.app/ y conectar el control
 
 ## 📁 Archivos del Proyecto
 
@@ -194,7 +194,7 @@ Para cada stick analógico:
    - Deploy automático desde rama `main`
    - CDN global para acceso rápido mundial
    - HTTPS habilitado automáticamente
-   - URL pública: https://gamepad-diagnostic.vercel.app
+   - URL pública: https://prueba-control.vercel.app/
 4. **Acceso público**:
    - Herramienta disponible 24/7
    - Sin necesidad de instalación
@@ -204,7 +204,7 @@ Para cada stick analógico:
 ## 📖 Cómo Usar la Herramienta
 
 ### Opción 1: Usar en Línea (Recomendado)
-1. Abrir https://gamepad-diagnostic.vercel.app en el navegador
+1. Abrir https://prueba-control.vercel.app/ en el navegador
 2. Conectar el control por USB o Bluetooth
 3. Presionar cualquier botón del control para activar la detección
 4. Realizar las pruebas siguiendo las instrucciones en pantalla
@@ -408,13 +408,13 @@ posY = ((y + 1) / 2) × 100%
 **Alex**
 - Desarrollado con [Claude Code](https://claude.ai/claude-code) (Sonnet 4.5)
 - Fecha: Febrero 2026
-- Repositorio: [GitHub](https://github.com/tu-usuario/gamepad-diagnostic-tool)
+- Repositorio: [GitHub](https://github.com/alexsdx/PruebaControl)
 
 ## 🌐 Enlaces
 
-- **Demo en Vivo**: https://gamepad-diagnostic.vercel.app
-- **Código Fuente**: https://github.com/tu-usuario/gamepad-diagnostic-tool
-- **Issues/Bugs**: https://github.com/tu-usuario/gamepad-diagnostic-tool/issues
+- **Demo en Vivo**: https://prueba-control.vercel.app/
+- **Código Fuente**: https://github.com/alexsdx/PruebaControl
+- **Issues/Bugs**: https://github.com/alexsdx/PruebaControl/issues
 - **Documentación API**: [Gamepad API MDN](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API)
 
 ---
@@ -427,6 +427,6 @@ Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) par
 
 ## 💡 Uso
 
-**En línea**: Visita https://gamepad-diagnostic.vercel.app
+**En línea**: Visita https://prueba-control.vercel.app/
 **Local**: Descarga `index.html` y ábrelo en tu navegador
 **Documentación completa**: Ver [README.md](README.md)
